@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" id="svg1" class="svganim-ac016193">
+  <rect id="blade" x="40" y="20" width="20" height="60" fill="#9a20c1" transform="rotate(0,50,50)" />
+  <style>
+    .svganim-ac016193 #blade {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: svganim-ac016193-0 1s ease 0s infinite normal;
+    }
+
+    @keyframes svganim-ac016193-0 {
+      0% {
+        transform: translate(50px, 50px) rotate(0deg) translate(-50px, -50px);
+      }
+      50% {
+        transform: translate(50px, 50px) rotate(45deg) translate(-50px, -50px);
+      }
+      100% {
+        transform: translate(50px, 50px) rotate(90deg) translate(-50px, -50px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svganim-ac016193 #blade {
+        animation: none;
+      }
+    }
+  </style>
+</svg>

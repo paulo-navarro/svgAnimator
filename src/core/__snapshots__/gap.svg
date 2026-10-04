@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" id="svg1" class="svganim-ab4780a9">
+  <rect id="r" x="10" y="40" width="20" height="20" fill="#f0f" transform="translate(0,0)" />
+  <style>
+    .svganim-ab4780a9 #r {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: svganim-ab4780a9-0 1s ease 0s infinite normal;
+    }
+
+    @keyframes svganim-ab4780a9-0 {
+      0% {
+        transform: translate(0px, 0px);
+      }
+      50% {
+        transform: none;
+      }
+      100% {
+        transform: translate(60px, 0px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svganim-ab4780a9 #r {
+        animation: none;
+      }
+    }
+  </style>
+</svg>

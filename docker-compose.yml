@@ -1,0 +1,68 @@
+# Um compose, dois perfis, sem banco: o app vive no navegador. Só o frontend
+# publica porta. O que roda uma vez (testes, typecheck) é o serviço `tools`.
+
+# Nome fixo: sem ele, rede e volumes herdam o nome da pasta.
+name: svganim
+
+services:
+  # ── Dev ────────────────────────────────────────────
+  frontend:
+    profiles: [dev]
+    container_name: svganim-frontend
+    build:
+      context: .
+      target: dev
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    ports:
+      - "${SVGANIM_DEV_PORT:-5176}:5176"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:5176/ || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Ferramentas: um container descartável por comando (`./menu tests`,
+  # `./menu typecheck`). Não sobe com o `./menu dev`. O padrão é rodar os testes.
+  tools:
+    profiles: [tools]
+    build:
+      context: .
+      target: dev
+    command: ["npx", "vitest", "run"]
+    volumes:
+      - ./:/app
+      - /app/node_modules
+
+  # Playwright na imagem oficial, contra o dev (ou, com BASE_URL, o prod).
+  # Perfil próprio: depende do `frontend` (perfil dev), então só é válido com os
+  # dois ativos. `./menu e2e` passa os dois.
+  e2e:
+    profiles: [e2e]
+    build:
+      context: .
+      target: e2e
+    environment:
+      BASE_URL: ${BASE_URL:-http://frontend:5176}
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+  # ── Prod ───────────────────────────────────────────
+  # O frontend-prod (nginx) é a única porta publicada, e só em loopback: quem
+  # atende a internet é o nginx de borda da VPS.
+  frontend-prod:
+    profiles: [prod]
+    container_name: svganim-frontend-prod
+    build:
+      context: .
+      target: prod
+    ports:
+      - "127.0.0.1:${SVGANIM_PORT:-8085}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" id="svg1" onload="alert('svg')">
+  <script>alert('script')</script>
+  <style>@import url(http://evil.test/a.css); #r { fill: red }</style>
+  <rect id="r" x="10" y="10" width="20" height="20" onclick="alert('click')" />
+  <a xlink:href="javascript:alert('href')"><circle id="c" cx="50" cy="50" r="5" /></a>
+  <image id="img" xlink:href="http://evil.test/pixel.png" width="10" height="10" />
+  <foreignObject width="10" height="10"><div xmlns="http://www.w3.org/1999/xhtml" onmouseover="alert('fo')">oi</div></foreignObject>
+</svg>

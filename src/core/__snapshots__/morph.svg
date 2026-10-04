@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" id="svg1" class="svganim-478e9528">
+  <path id="shape" d="M 10 10 L 90 10 L 50 90 Z" style="fill:#ff0000;stroke:#ffffff;stroke-width:1" />
+  <style>
+    .svganim-478e9528 #shape {
+      animation: svganim-478e9528-0 1s ease 0s infinite normal;
+    }
+
+    @keyframes svganim-478e9528-0 {
+      0% {
+        d: path('M 10 10 L 90 10 L 50 90 Z');
+        fill: #ff0000;
+        stroke-width: 1;
+      }
+      50% {
+        d: path('M 10 30 L 90 30 L 50 70 Z');
+        fill: #ffff00;
+        stroke-width: 2;
+      }
+      100% {
+        d: path('M 30 10 L 70 10 L 50 90 Z');
+        fill: #00ff00;
+        stroke-width: 4;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svganim-478e9528 #shape {
+        animation: none;
+      }
+    }
+  </style>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "format": "svganim",
+  "version": 1,
+  "name": "Bola quicando",
+  "savedAt": "2026-09-25T12:00:00.000Z",
+  "settings": {
+    "duration": 2,
+    "delay": 0.5,
+    "infinite": false,
+    "iterations": 3,
+    "direction": "alternate",
+    "fill": "forwards",
+    "hold": 1,
+    "matchByPosition": false,
+    "disabledTracks": ["ball|fill"]
+  },
+  "frames": [
+    {
+      "name": "frame-1.svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" id=\"svg1\"><circle id=\"ball\" cx=\"10\" cy=\"50\" r=\"8\" style=\"fill:#ff0000\" /></svg>",
+      "weight": 2,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "name": "frame-2.svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" id=\"svg1\"><circle id=\"ball\" cx=\"90\" cy=\"50\" r=\"8\" style=\"fill:#0000ff\" /></svg>",
+      "weight": 1
+    }
+  ]
+}
