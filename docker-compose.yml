@@ -7,6 +7,7 @@ name: svganim
 services:
   # ── Dev ────────────────────────────────────────────
   frontend:
+    init: true
     profiles: [dev]
     container_name: svganim-frontend
     build:
@@ -26,6 +27,7 @@ services:
   # Ferramentas: um container descartável por comando (`./menu tests`,
   # `./menu typecheck`). Não sobe com o `./menu dev`. O padrão é rodar os testes.
   tools:
+    init: true
     profiles: [tools]
     build:
       context: .
@@ -39,6 +41,7 @@ services:
   # Perfil próprio: depende do `frontend` (perfil dev), então só é válido com os
   # dois ativos. `./menu e2e` passa os dois.
   e2e:
+    init: true
     profiles: [e2e]
     build:
       context: .
@@ -53,6 +56,7 @@ services:
   # O frontend-prod (nginx) é a única porta publicada, e só em loopback: quem
   # atende a internet é o nginx de borda da VPS.
   frontend-prod:
+    init: true
     profiles: [prod]
     container_name: svganim-frontend-prod
     build:
